@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-commerce Data Analysis Project</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+            background-color: #f4f4f4;
+            color: #333;
+        }
+        .container {
+            max-width: 1000px;
+            margin: auto;
+            background: #fff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        h1, h2, h3 {
+            color: #0056b3;
+        }
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+            margin: 20px 0;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        .download-links ul {
+            list-style: none;
+            padding: 0;
+        }
+        .download-links li {
+            margin-bottom: 10px;
+        }
+        .download-links a {
+            display: inline-block;
+            background-color: #007bff;
+            color: white;
+            padding: 10px 15px;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: background-color 0.3s ease;
+        }
+        .download-links a:hover {
+            background-color: #0056b3;
+        }
+        pre {
+            background-color: #eee;
+            padding: 10px;
+            border-radius: 5px;
+            overflow-x: auto;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>E-commerce Data Analysis Project</h1>
+
+        <h2>Project Overview</h2>
+        <p>This project provides a comprehensive data analysis solution for an e-commerce dataset. It includes SQL scripts for database schema creation, data insertion (with notes on ETL), and various analytical queries. Additionally, a Python Jupyter Notebook (and a corresponding Python script) is provided for data cleaning, transformation, and visualization, offering insights into key performance indicators (KPIs) and data integrity.</p>
+
+        <h2>Data Sources</h2>
+        <ul>
+            <li><code>Customer_Lifetime_Value.csv</code>: Contains customer lifetime value information.</li>
+            <li><code>Product_Inventory_Report.csv</code>: Provides inventory levels for different product categories.</li>
+            <li><code>orders_data.csv</code>: Records of customer orders, including user ID, order date, and total amount.</li>
+            <li><code>payments_data.xlsx</code>: Details of payment transactions, including order ID, payment method, and amount.</li>
+            <li><code>products_data.csv</code>: Information about products, such as name, description, price, stock quantity, and category.</li>
+            <li><code>reviews_data.xlsx</code>: Customer reviews for products, including product ID, user ID, rating, and review text.</li>
+            <li><code>users_data.csv</code>: User demographic information, including username, email, address, and password.</li>
+        </ul>
+
+        <h2>Project Structure</h2>
+        <p>The project is organized into the following files and directories:</p>
+        <ul>
+            <li><code>schema.sql</code>: SQL script for creating the database tables.</li>
+            <li><code>Data_Insert_Queries.sql</code>: SQL script with example data insertion queries. <strong>Note:</strong> Actual data insertion will require an ETL process due to data inconsistencies in source files.</li>
+            <li><code>KPI_Analysis_Queries.sql</code>: SQL queries for calculating key performance indicators (KPIs) such as total revenue, average order value, top customers, and product performance.</li>
+            <li><code>Data_Efficiency_Queries.sql</code>: SQL queries for improving database performance through indexing and view creation.</li>
+            <li><code>Data_Integrity_Queries.sql</code>: SQL queries to check for data integrity issues like duplicates, orphaned records, and inconsistencies.</li>
+            <li><code>Data_Validation_Queries.sql</code>: SQL queries to identify and validate data quality issues, such as invalid dates, missing values, and incorrect formats.</li>
+            <li><code>ETL_ECommerce_Project.ipynb</code>: Jupyter Notebook containing Python code for data extraction, transformation, loading (ETL), and data analysis with visualizations.</li>
+            <li><code>ETL_ECommerce_Project.py</code>: Python script version of the Jupyter Notebook for direct execution.</li>
+            <li><code>Database_ERD_Diagram.mmd</code>: Mermaid diagram definition for the database Entity-Relationship Diagram (ERD).</li>
+            <li><code>Database_ERD_Diagram.png</code>: Rendered image of the database ERD.</li>
+            <li><code>total_revenue_over_time.png</code>: Visualization of total revenue over time generated by the Python script.</li>
+            <li><code>top_10_customers_spending.png</code>: Visualization of top 10 customers by total spending generated by the Python script.</li>
+            <li><code>product_category_inventory.png</code>: Visualization of product category inventory generated by the Python script.</li>
+            <li><code>payment_method_distribution.png</code>: Visualization of payment method distribution generated by the Python script.</li>
+            <li><code>average_product_ratings.png</code>: Visualization of average product ratings generated by the Python script.</li>
+        </ul>
+
+        <h2>Setup and Usage</h2>
+        <p>To run this project, you will need a SQL database (e.g., MySQL, PostgreSQL, SQLite) and a Python environment with Jupyter and common data analysis libraries.</p>
+
+        <h3>1. Database Setup (SQL)</h3>
+        <p>1.  <strong>Create Database Schema:</strong><br>
+            Execute the <code>schema.sql</code> file in your SQL client to create the necessary tables.</p>
+            <pre><code>-- Example for MySQL/PostgreSQL
+SOURCE schema.sql;
+-- Or manually copy-paste the content into your SQL client
+</code></pre>
+
+        <p>2.  <strong>Data Insertion (ETL - Manual/Scripted):</strong><br>
+            The <code>Data_Insert_Queries.sql</code> file provides examples. Due to data inconsistencies (e.g., 'InvalidDate', 'free', 'unknown' values), direct bulk insertion might fail. It is recommended to use the Python ETL script (<code>ETL_ECommerce_Project.py</code> or <code>ETL_ECommerce_Project.ipynb</code>) to clean and prepare the data before inserting it into your database. You can modify the Python script to connect to your SQL database and load the cleaned data.</p>
+
+        <p>3.  <strong>Run Analysis Queries:</strong><br>
+            Execute the queries in <code>KPI_Analysis_Queries.sql</code>, <code>Data_Efficiency_Queries.sql</code>, <code>Data_Integrity_Queries.sql</code>, and <code>Data_Validation_Queries.sql</code> in your SQL client to gain insights and perform checks.</p>
+
+        <h3>2. Python Analysis (Jupyter Notebook / Script)</h3>
+        <p>1.  <strong>Install Dependencies:</strong><br>
+            Ensure you have Python installed. Install the required libraries using pip:</p>
+            <pre><code>pip install pandas numpy matplotlib seaborn openpyxl jupyter
+</code></pre>
+
+        <p>2.  <strong>Run Jupyter Notebook:</strong><br>
+            Open <code>ETL_ECommerce_Project.ipynb</code> in Jupyter Notebook or JupyterLab. You can run all cells to perform data cleaning, transformation, and generate visualizations.</p>
+            <pre><code>jupyter notebook ETL_ECommerce_Project.ipynb
+</code></pre>
+
+        <p>3.  <strong>Run Python Script:</strong><br>
+            Alternatively, you can run the Python script directly from your terminal:</p>
+            <pre><code>python ETL_ECommerce_Project.py
+</code></pre>
+            <p>This will perform the ETL steps and generate the <code>.png</code> visualization files in the same directory.</p>
+
+        <h2>Database ERD</h2>
+        <p>The <code>Database_ERD_Diagram.mmd</code> file contains the Mermaid syntax for the Entity-Relationship Diagram. It can be rendered using Mermaid tools or viewers. The <code>Database_ERD_Diagram.png</code> provides a pre-rendered image.</p>
+        <img src="Database_ERD_Diagram.png" alt="Database ERD Diagram">
+
+        <h2>Visualizations</h2>
+        <p>The Python script generates several visualizations:</p>
+        
+        <h3>Total Revenue Over Time</h3>
+        <img src="total_revenue_over_time.png" alt="Total Revenue Over Time">
+
+        <h3>Top 10 Customers by Total Spending</h3>
+        <img src="top_10_customers_spending.png" alt="Top 10 Customers by Total Spending">
+
+        <h3>Product Category Inventory</h3>
+        <img src="product_category_inventory.png" alt="Product Category Inventory">
+
+        <h3>Payment Method Distribution</h3>
+        <img src="payment_method_distribution.png" alt="Payment Method Distribution">
+
+        <h3>Average Product Ratings</h3>
+        <img src="average_product_ratings.png" alt="Average Product Ratings">
+
+        <h2>Download Project Files</h2>
+        <div class="download-links">
+            <ul>
+                <li><a href="schema.sql" download>schema.sql</a></li>
+                <li><a href="Data_Insert_Queries.sql" download>Data_Insert_Queries.sql</a></li>
+                <li><a href="KPI_Analysis_Queries.sql" download>KPI_Analysis_Queries.sql</a></li>
+                <li><a href="Data_Efficiency_Queries.sql" download>Data_Efficiency_Queries.sql</a></li>
+                <li><a href="Data_Integrity_Queries.sql" download>Data_Integrity_Queries.sql</a></li>
+                <li><a href="Data_Validation_Queries.sql" download>Data_Validation_Queries.sql</a></li>
+                <li><a href="ETL_ECommerce_Project.ipynb" download>ETL_ECommerce_Project.ipynb</a></li>
+                <li><a href="ETL_ECommerce_Project.py" download>ETL_ECommerce_Project.py</a></li>
+                <li><a href="Database_ERD_Diagram.mmd" download>Database_ERD_Diagram.mmd</a></li>
+                <li><a href="ecommerce_data_analysis.zip" download>All Project Files (ZIP)</a></li>
+            </ul>
+        </div>
+
+        <h2>Author</h2>
+        <p>Manus AI</p>
+    </div>
+</body>
+</html>
+

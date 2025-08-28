@@ -1,0 +1,60 @@
+erDiagram
+    Users ||--o{ Orders : has
+    Users ||--o{ Reviews : has
+    Products ||--o{ Reviews : has
+    Orders ||--o{ Payments : has
+
+    Users {
+        int UserID PK
+        string UserName
+        string Email
+        string Address
+        string Password
+    }
+
+    Products {
+        int ProductID PK
+        string ProductName
+        string Description
+        decimal Price
+        int StockQuantity
+        string Category
+    }
+
+    Orders {
+        int OrderID PK
+        int UserID FK
+        datetime OrderDate
+        decimal TotalAmount
+        string Email
+    }
+
+    Payments {
+        int PaymentID PK
+        int OrderID FK
+        string PaymentMethod
+        datetime PaymentDate
+        decimal Amount
+    }
+
+    Reviews {
+        int ReviewID PK
+        int ProductID FK
+        int UserID FK
+        int Rating
+        string ReviewText
+    }
+
+    CustomerLifetimeValue {
+        string UserName
+        string Email
+        string Address
+        decimal LifeTimeValue
+    }
+
+    ProductInventoryReport {
+        string Category
+        decimal Inventory
+    }
+
+
